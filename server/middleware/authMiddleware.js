@@ -16,7 +16,10 @@ const protect = async (req, res, next) => {
     // Verify JWT signature and expiration
     const decoded = jwt.verify(
       token,
-      process.env.JWT_SECRET
+      process.env.JWT_SECRET,
+      {
+        algorithms: ["HS256"]
+      }
     );
 
     // Find the user associated with this token

@@ -1,15 +1,24 @@
 require("dotenv").config();
 
+// Validate required environment variables
+if (!process.env.JWT_SECRET || process.env.JWT_SECRET.length < 32) {
+  console.error("Startup failed: JWT_SECRET must be at least 32 characters long.");
+  process.exit(1);
+}
+
 const express = require("express");
 const cors = require("cors");
 const cookieParser = require("cookie-parser");
-
+const helmet = require("helmet");
 const statsRoutes = require("./routes/statsRoutes");
 const incidentRoutes = require("./routes/incidentRoutes");
 const connectDB = require("./config/db");
 const authRoutes = require("./routes/authRoutes");
 
+
 const app = express();
+// Security headers
+app.use(helmet());
 
 // Middleware
 app.use(
@@ -19,7 +28,7 @@ app.use(
   })
 );
 
-app.use(express.json());
+app.use(express.json({ limit: "10kb" }));
 app.use(cookieParser());
 
 // Health check

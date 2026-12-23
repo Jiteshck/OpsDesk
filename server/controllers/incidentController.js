@@ -59,16 +59,26 @@ const createIncident = async (req, res) => {
       });
     }
 
-    const allowedSeverities = [
-      "low",
-      "medium",
-      "high",
-      "critical"
-    ];
+    if (description.trim().length > 2000) {
+      return res.status(400).json({
+        message: "Description cannot exceed 2000 characters"
+      });
+    }
+
+    if (service.trim().length > 100) {
+      return res.status(400).json({
+        message: "Service name cannot exceed 100 characters"
+      });
+    }
+
+    const normalizedSeverity =
+      typeof severity === "string"
+        ? severity.trim().toLowerCase()
+        : severity;
 
     if (
-      severity !== undefined &&
-      !allowedSeverities.includes(severity)
+      normalizedSeverity !== undefined &&
+      !validSeverities.includes(normalizedSeverity)
     ) {
       return res.status(400).json({
         message: "Invalid severity"
@@ -80,7 +90,7 @@ const createIncident = async (req, res) => {
       title: title.trim(),
       description: description.trim(),
       service: service.trim(),
-      severity: severity || "medium",
+      severity: normalizedSeverity || "medium",
 
       // Always use the authenticated user's ID
       createdBy: req.user._id,
@@ -314,13 +324,28 @@ const updateIncident = async (req, res) => {
       });
     }
 
-    if (
-      req.body.severity !== undefined &&
-      !validSeverities.includes(req.body.severity)
-    ) {
+    if (incident.description.length > 2000) {
       return res.status(400).json({
-        message: "Invalid severity"
+        message: "Description cannot exceed 2000 characters"
       });
+    }
+
+    if (incident.service.length > 100) {
+      return res.status(400).json({
+        message: "Service name cannot exceed 100 characters"
+      });
+    }
+
+    if (req.body.severity !== undefined) {
+      const normalizedSeverity = req.body.severity.trim().toLowerCase();
+
+      if (!validSeverities.includes(normalizedSeverity)) {
+        return res.status(400).json({
+          message: "Invalid severity"
+        });
+      }
+
+      incident.severity = normalizedSeverity;
     }
 
     // Handle status transition

@@ -67,6 +67,19 @@ const register = async (req, res) => {
       });
     }
 
+    if (Buffer.byteLength(password, "utf8") > 72) {
+      return res.status(400).json({
+        message: "Password cannot exceed 72 bytes"
+      });
+    }
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!emailPattern.test(email.trim())) {
+      return res.status(400).json({
+        message: "Please enter a valid email address"
+      });
+    }
+
     const normalizedEmail = email.trim().toLowerCase();
 
     // Check whether email already exists

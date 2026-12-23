@@ -44,13 +44,15 @@ const incidentSchema = new mongoose.Schema(
     description: {
       type: String,
       required: [true, "Description is required"],
-      trim: true
+      trim: true,
+      maxlength: [2000, "Description cannot exceed 2000 characters"]
     },
 
     service: {
       type: String,
       required: [true, "Service is required"],
-      trim: true
+      trim: true,
+      maxlength: [100, "Service name cannot exceed 100 characters"]
     },
 
     severity: {
