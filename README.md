@@ -293,7 +293,8 @@ Code0 was used as a development assistance tool during the development and revie
 
 ## Demo
 
-**Live Demo:** To be added after deployment.
+**Live Demo:** 
+https://opsdesk-frontend-ycgp.onrender.com/
 
 **GitHub Repository:**  
 https://github.com/Jiteshck/OpsDesk
