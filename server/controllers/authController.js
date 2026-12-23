@@ -7,11 +7,11 @@ const User = require("../models/User");
 // Cookie configuration
 const cookieOptions = {
   httpOnly: true,
-  secure: process.env.NODE_ENV === "production",
-  sameSite: "lax",
+  secure: true,
+  sameSite: "none",
   path: "/",
   maxAge: 24 * 60 * 60 * 1000
-};
+}
 
 // Generate JWT and store it in an HTTP-only cookie
 const sendTokenCookie = (userId, res) => {
@@ -198,7 +198,7 @@ const logout = (req, res) => {
   res.clearCookie("opsdesk_token", {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
-    sameSite: "lax",
+    sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
     path: "/"
   });
 
