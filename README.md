@@ -318,7 +318,3 @@ These can be considered for future development.
 - File and screenshot attachments.
 - Team and role-based permissions.
 - Advanced reporting and analytics.
-
-## License
-
-This project is currently available for educational and portfolio purposes.
